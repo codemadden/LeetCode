@@ -29,16 +29,30 @@ For any valid pair, when the scan reaches its later index, the value at its earl
 
 Let `n` be the number of input elements. The library-backed versions take O(n) expected time assuming expected constant-time hash operations, and use O(n) extra space.
 
+Sorting value–index pairs and scanning with two pointers is another option. It takes O(n log n) time and needs to carry the original indices through the sort. The map gets expected linear time and can return as soon as the second value in a pair arrives.
+
 The C version initializes a table of `m = 20,011` slots and uses linear probing, which checks consecutive slots after a collision. Its expected time is O(m + n) with well-distributed keys at a low load, and it uses O(m) extra space. A cluster can force a lookup or insertion to scan O(n) occupied slots, giving a worst-case total of O(m + n²). For example, `1` and `20012` hash to the same slot.
 
 ## Why these solutions
 
-- [Python](solutions/solution.py) is the shortest path through the idea. Follow how `enumerate` provides each original index and how the dictionary preserves it for later.
-- [Go](solutions/solution.go) uses `j, ok := seen[complement]` to retrieve the index and check for presence in one lookup. The flag distinguishes a missing key from a valid index of zero.
-- [Rust](solutions/solution.rs) expresses a successful lookup with the pattern `Some(&j)`. Compare the `usize` indices produced by `enumerate` with the `i32` indices required by the return type.
-- [C++](solutions/solution.cpp) checks whether the key exists with `count`, then retrieves it with `operator[]`. That check matters because using `operator[]` on a missing key would insert a default value.
-- [C](solutions/solution.c) makes collision handling and memory ownership visible. Follow `put` and `get` from the initial slot through the probe sequence. The submission leaks the map and table on every call and leaks the result array if no pair is found.
+I picked languages I enjoy working in, especially C and Python. They give me two ways to study efficiency in the same algorithm. Python keeps the code close to the reasoning. C exposes the allocation and probing behind each lookup.
+
+- [Python](solutions/solution.py) is where I'd start when revisiting the idea. `enumerate` makes the original index available without a separate counter. The dictionary grows with the values seen so far, although its entries and Python integer objects have their own overhead.
+- [C](solutions/solution.c) lets me see exactly what I allocate and what happens after a collision. The backing array holds 20,011 entries with two `int` fields each. That's about 156 KiB on a platform with 4-byte integers and 8-byte entries, before allocator overhead and the map and result allocations. With `[1, 20012, 8]` and target `20020`, the first two values land at the same initial slot. Looking up `20012` when the scan reaches `8` has to advance one slot to find index `1`. The submission leaks the map and table on every call and leaks the result array if no pair is found.
+- [C++](solutions/solution.cpp) is a direct comparison with C. `unordered_map` handles storage lifetime and collisions. The submission checks with `count` and then looks up a hit again with `operator[]`. A single `find` could combine those operations.
+- [Go](solutions/solution.go) shows how one map lookup can return both the stored index and a presence flag. That flag distinguishes a missing key from a valid index of zero.
+- [Rust](solutions/solution.rs) uses `Some(&j)` to handle a successful lookup and unpack the borrowed index. The `usize` to `i32` conversion is safe under the problem's input length limit.
+
+The LeetCode submissions are useful records of acceptance. The efficiency comparison here comes from the algorithm and what each implementation stores or looks up.
 
 ## Validation
 
-All five submissions were accepted on LeetCode. C, C++, Go, and Python passed the three examples in [the problem statement](PROBLEM.md) locally. GCC reported a signed/unsigned comparison warning in the C++ loop. Rust has LeetCode acceptance only.
+From the repository root on Linux with Python 3 and a C compiler available as `cc`:
+
+```sh
+python3 problems/0001-two-sum/validate.py
+```
+
+[The check](validate.py) runs the submitted Python and C implementations on the three original examples plus three cases covering negative values, a C hash collision, and the input bounds. It checks returned indices and frees each C result. The C submission's internal allocations are still leaked as described above.
+
+Both languages passed all six cases. All five submissions were accepted on LeetCode. Go and C++ also passed the original three examples in earlier local checks. GCC reported a signed/unsigned comparison warning in C++. Rust was verified through LeetCode acceptance.
