@@ -2,6 +2,10 @@
 
 [Read the problem statement](PROBLEM.md).
 
+<!-- Algorithms: Digit-by-digit addition -->
+<!-- Data structures: Linked list -->
+<!-- Time complexity: O(max(m, n)) -->
+
 ## Approach
 
 Which digit do you add first on paper? The ones digit. Each list starts there, so walking both lists forward follows the order in which carries travel.

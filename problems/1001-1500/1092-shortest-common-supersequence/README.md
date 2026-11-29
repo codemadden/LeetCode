@@ -2,6 +2,10 @@
 
 [Read the problem statement](PROBLEM.md).
 
+<!-- Algorithms: Dynamic programming; Backtracking; Longest common subsequence -->
+<!-- Data structures: 2D table -->
+<!-- Time complexity: O(mn) -->
+
 ## Approach
 
 Concatenating the inputs gives a common supersequence. Where can we save characters? When the same output position serves both inputs. Those shared characters have to appear in order in both strings, so the most we can share is the length of their longest common subsequence (LCS).

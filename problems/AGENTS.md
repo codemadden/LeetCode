@@ -27,6 +27,12 @@ Write for someone solving the problem for the first time or returning after forg
 - In **Why these solutions**, link to each included submission and point to a concrete detail worth tracing, such as a lookup idiom, a different algorithm, or a responsibility that a library usually handles. Explain the shared reasoning once. Include the owner's reasons for choosing a submission when provided.
 - In **Validation**, report which versions ran, which cases passed, and any known defects or untested paths that affect reuse. Attribute platform acceptance to submission records when available, and include rerun commands for reproducible checks. Separate complexity analysis from measured performance and give the setup and workload for any benchmark claim.
 
+## Automation
+
+- Fill in the guide's hidden `Algorithms`, `Data structures`, and `Time complexity` fields with details about the stored implementations. Separate entries with semicolons. Keep the fields consistent with the guide's explanations.
+- Put a runnable harness beside the guide for each solution language. CI discovers `validate.py`, `validate.c`, `validate.cpp`, `validate_test.go`, and `validate.rs`. A shared harness declares its languages on the first line with a `Validates:` comment, as in Two Sum's Python/C validator.
+- Run `python3 -B scripts/validate.py` and regenerate the index with `python3 -B scripts/generate_index.py`. Commit the generated index with the changes that affect it.
+
 ## Before handing off
 
 - Check that the walkthrough matches the submitted code and that links to the problem and solutions resolve. Run the documented checks that are available and report any that could not run.

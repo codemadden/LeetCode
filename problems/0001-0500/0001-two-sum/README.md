@@ -2,6 +2,10 @@
 
 [Read the problem statement](PROBLEM.md).
 
+<!-- Algorithms: Complement lookup -->
+<!-- Data structures: Hash table -->
+<!-- Time complexity: O(n) expected (C++, Go, Python, Rust); O(m + n) expected, O(m + n²) worst case (C, table capacity m) -->
+
 ## Approach
 
 Checking every pair can take O(n²) time. Once you pick a number, the target tells you exactly what to look for. If the target is 9 and the current number is 7, its **complement** is 2. A hash map stores each previously seen value with its original index, so you can look for the complement without scanning the earlier numbers again.
@@ -57,4 +61,4 @@ python3 problems/0001-0500/0001-two-sum/validate.py
 
 Python and C passed all six cases on Linux. These checks exercise returned indices on those inputs. They do not measure memory use or test for leaks.
 
-Earlier local smoke checks passed the three original examples in Go and C++. GCC reported a signed/unsigned comparison warning in C++. Rust was not run locally. The author's LeetCode submission history reports an accepted submission for each language.
+The repository-wide command `python3 -B scripts/validate.py` also runs C++, Go, and Rust on five cases each, including the three original examples, negative values, and a value-boundary case. GCC reports a signed/unsigned comparison warning in the C++ loop. The author's LeetCode submission history reports an accepted submission for each language.

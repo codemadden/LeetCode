@@ -1,3 +1,4 @@
+# Validates: C, Python
 """Run the submitted Python and C solutions on the same inputs."""
 
 import ctypes

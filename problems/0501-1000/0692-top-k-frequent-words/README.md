@@ -2,6 +2,10 @@
 
 [Read the problem statement](PROBLEM.md).
 
+<!-- Algorithms: Frequency counting; Sorting -->
+<!-- Data structures: Hash table; Array -->
+<!-- Time complexity: O(n + u log u) expected (u distinct words) -->
+
 ## Approach
 
 What makes one word rank ahead of another? Its count comes first, and alphabetical order breaks ties. Count the words with `Counter`, then sort the distinct words by the tuple `(-freq[w], w)`. Python compares tuple elements from left to right. The negative count gives higher frequencies smaller keys, while the word itself keeps ties in alphabetical order.
