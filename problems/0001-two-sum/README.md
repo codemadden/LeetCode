@@ -29,21 +29,21 @@ For any valid pair, when the scan reaches its later index, the value at its earl
 
 Let `n` be the number of input elements. The library-backed versions take O(n) expected time assuming expected constant-time hash operations, and use O(n) extra space.
 
-Sorting value–index pairs and scanning with two pointers is another option. It takes O(n log n) time and needs to carry the original indices through the sort. The map gets expected linear time and can return as soon as the second value in a pair arrives.
+Sorting value–index pairs and scanning with two pointers is another option. With an O(n log n) sort, this takes O(n log n) time and O(n) extra space for the value–index pairs. The map gets expected linear time and can return as soon as the second value in a pair arrives.
 
-The C version initializes a table of `m = 20,011` slots and uses linear probing, which checks consecutive slots after a collision. Its expected time is O(m + n) with well-distributed keys at a low load, and it uses O(m) extra space. A cluster can force a lookup or insertion to scan O(n) occupied slots, giving a worst-case total of O(m + n²). For example, `1` and `20012` hash to the same slot.
+The C version initializes a table of `m = 20,011` slots and uses linear probing, which checks consecutive slots after a collision. Its expected time is O(m + n) when keys are well distributed and the load stays well below capacity. It allocates O(m) extra space per call. A cluster can force a lookup or insertion to scan O(n) occupied slots, giving a worst-case total of O(m + n²). For example, `1` and `20012` hash to the same slot.
 
 ## Why these solutions
 
 I picked languages I enjoy working in, especially C and Python. They give me two ways to study efficiency in the same algorithm. Python keeps the code close to the reasoning. C exposes the allocation and probing behind each lookup.
 
 - [Python](solutions/solution.py) is where I'd start when revisiting the idea. `enumerate` makes the original index available without a separate counter. The dictionary grows with the values seen so far, although its entries and Python integer objects have their own overhead.
-- [C](solutions/solution.c) lets me see exactly what I allocate and what happens after a collision. The backing array holds 20,011 entries with two `int` fields each. That's about 156 KiB on a platform with 4-byte integers and 8-byte entries, before allocator overhead and the map and result allocations. With `[1, 20012, 8]` and target `20020`, the first two values land at the same initial slot. Looking up `20012` when the scan reaches `8` has to advance one slot to find index `1`. The submission leaks the map and table on every call and leaks the result array if no pair is found.
+- [C](solutions/solution.c) lets me see exactly what I allocate and what happens after a collision. The backing array holds 20,011 entries with two `int` fields each. That's about 156 KiB on a platform with 4-byte integers and 8-byte entries, before allocator overhead and the map and result allocations. With `[1, 20012, 8]` and target `20020`, the first two values land at the same initial slot. Looking up `20012` when the scan reaches `8` has to advance one slot to find index `1`. The submission does not check for allocation failure. It leaks the map and table on every call and leaks the result array if no pair is found.
 - [C++](solutions/solution.cpp) is a direct comparison with C. `unordered_map` handles storage lifetime and collisions. The submission checks with `count` and then looks up a hit again with `operator[]`. A single `find` could combine those operations.
 - [Go](solutions/solution.go) shows how one map lookup can return both the stored index and a presence flag. That flag distinguishes a missing key from a valid index of zero.
 - [Rust](solutions/solution.rs) uses `Some(&j)` to handle a successful lookup and unpack the borrowed index. The `usize` to `i32` conversion is safe under the problem's input length limit.
 
-The LeetCode submissions are useful records of acceptance. The efficiency comparison here comes from the algorithm and what each implementation stores or looks up.
+The efficiency discussion uses complexity and the allocations and lookups visible in the code. It includes no runtime or peak-memory benchmarks.
 
 ## Validation
 
@@ -55,4 +55,6 @@ python3 problems/0001-two-sum/validate.py
 
 [The check](validate.py) runs the submitted Python and C implementations on the three original examples plus three cases covering negative values, a C hash collision, and the input bounds. It checks returned indices and frees each C result. The C submission's internal allocations are still leaked as described above.
 
-Both languages passed all six cases. All five submissions were accepted on LeetCode. Go and C++ also passed the original three examples in earlier local checks. GCC reported a signed/unsigned comparison warning in C++. Rust was verified through LeetCode acceptance.
+Python and C passed all six cases on Linux. These checks exercise returned indices on those inputs. They do not measure memory use or test for leaks.
+
+Earlier local smoke checks passed the three original examples in Go and C++. GCC reported a signed/unsigned comparison warning in C++. Rust was not run locally. The author's LeetCode submission history reports an accepted submission for each language.

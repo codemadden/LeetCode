@@ -18,5 +18,5 @@ Write for someone solving the problem for the first time or returning after forg
 - Explain why the approach returns a valid answer. Tie the explanation to what the code checks or maintains.
 - Give the time and space complexity with the assumptions that affect it. Mention a trade-off or pitfall when it helps readers apply the approach elsewhere.
 - In **Why these solutions**, link to each included submission and point to a concrete detail worth tracing, such as a lookup idiom, a different algorithm, or a responsibility that a library usually handles. Explain the shared reasoning once.
-- In **Validation**, report the checks actually run, distinguish platform acceptance from local results, and disclose known defects that affect reuse.
+- In **Validation**, report which versions ran, which cases passed, and any known defects or untested paths that affect reuse. Attribute platform acceptance to submission records. Separate complexity analysis from measured performance and give the setup and workload for any benchmark claim.
 - Before publishing, check that the walkthrough matches the submitted code and that links to the problem and solutions resolve.
