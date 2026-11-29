@@ -1,5 +1,5 @@
 ## Repository purpose
-LeetCode is a personal practice repo for building a consistent problem-solving habit. Problems, solutions, and notes are added whenever I choose to share them. Each problem has its own numbered folder and can include solutions in multiple languages.
+This repo records completed LeetCode practice and explains how each solution works. The owner shares selected past solves and new ones as they’re completed, without a fixed schedule. Write for readers at any skill level, including the owner revisiting a problem later.
 
 ## Problem folders
 
@@ -14,7 +14,7 @@ Use a numbered folder such as `0001-two-sum/` for each problem.
 Write for someone solving the problem for the first time or returning after forgetting the approach. The guide should leave them able to explain the reasoning and reconstruct the solution from memory.
 
 - Start with the question that leads to the key observation. When a baseline helps, explain what work it repeats and how the chosen approach avoids that work.
-- Trace a small example through the important decisions. Include an edge case when it shows why the order of operations, invariant, or data structure matters.
+- Define unfamiliar terms when they first matter. Trace a small example through the important decisions. Include an edge case when it shows why the order of operations, invariant, or data structure matters.
 - Give the time and space complexity with the assumptions that affect it. Mention a trade-off or pitfall when it helps readers apply the approach elsewhere.
 - In **Why these solutions**, link to each included submission and point to a concrete detail worth tracing, such as a lookup idiom, a different algorithm, or a responsibility that a library usually handles. Explain the shared reasoning once.
 - Before publishing, check that the walkthrough matches the submitted code and that links to the problem and solutions resolve.

@@ -1,6 +1,8 @@
 # LeetCode
 
-I use this repo to practice problem solving regularly, try different approaches and languages, and keep track of what I learn. I want these notes to help anyone working through the same problems, including future me when I've forgotten how I solved one.
+I’ve solved 81 of the 4,128 problems on LeetCode so far, and I have access to some of the catalog. I’ll share problems I’ve already solved and add new ones as I finish them. There’s no set schedule.
+
+This repo records what I solved and how I worked through it. I write the guides so anyone can follow the reasoning, whether they’re new to coding, have years of experience, or are future me trying to remember how I did it.
 
 ## How to use this repo
 
