@@ -1,3 +1,6 @@
+// Difficulty: Easy
+// Topics: Array, Hash Table
+
 #include <stdlib.h>
 
 typedef struct {

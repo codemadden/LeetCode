@@ -1,3 +1,6 @@
+// Difficulty: Medium
+// Topics: Hash Table, String, Sliding Window
+
 #include <string>
 #include <unordered_map>
 #include <algorithm>

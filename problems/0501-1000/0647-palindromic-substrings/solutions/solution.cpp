@@ -1,3 +1,6 @@
+// Difficulty: Medium
+// Topics: Two Pointers, String, Dynamic Programming
+
 class Solution {
 public:
     int countSubstrings(string s) {

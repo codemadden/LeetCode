@@ -1,3 +1,6 @@
+// Difficulty: Easy
+// Topics: Array, Hash Table
+
 package main
 
 func twoSum(nums []int, target int) []int {
