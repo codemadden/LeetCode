@@ -46,7 +46,7 @@ From the repository root with GCC available as `g++`:
   check_dir=$(mktemp -d) || exit 1
   trap 'rm -rf -- "$check_dir"' EXIT
   g++ -std=c++17 -Wall -Wextra -Werror \
-    problems/1131-maximum-of-absolute-value-expression/validate.cpp -o "$check_dir/check" &&
+    problems/1001-1500/1131-maximum-of-absolute-value-expression/validate.cpp -o "$check_dir/check" &&
     "$check_dir/check"
 )
 ```
