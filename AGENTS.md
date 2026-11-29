@@ -3,7 +3,7 @@ This repo documents selected LeetCode solutions and the reasoning behind them. W
 
 ## Problem folders
 
-Use a numbered folder such as `0001-two-sum/` for each problem.
+Copy `templates/problem/` into a numbered folder such as `0001-two-sum/`. Fill in both documents, keep the guide headings in the given order, and remove the placeholder comments and `solutions/.gitkeep` once the code is added. Use Two Sum as the reference example. Apply future template changes to new entries unless asked to update an existing guide.
 
 - Put the problem statement, examples, constraints, follow-up, and source link in `PROBLEM.md`.
 - Put the selected submissions in `solutions/`. Preserve submitted code unless asked to revise it.
@@ -18,4 +18,5 @@ Write for someone solving the problem for the first time or returning after forg
 - Explain why the approach returns a valid answer. Tie the explanation to what the code checks or maintains.
 - Give the time and space complexity with the assumptions that affect it. Mention a trade-off or pitfall when it helps readers apply the approach elsewhere.
 - In **Why these solutions**, link to each included submission and point to a concrete detail worth tracing, such as a lookup idiom, a different algorithm, or a responsibility that a library usually handles. Explain the shared reasoning once.
+- In **Validation**, report the checks actually run, distinguish platform acceptance from local results, and disclose known defects that affect reuse.
 - Before publishing, check that the walkthrough matches the submitted code and that links to the problem and solutions resolve.
