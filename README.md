@@ -1,8 +1,6 @@
 # LeetCode
 
-I’ve solved 81 of the 4,128 problems on LeetCode so far, and I have access to some of the catalog. I’ll share problems I’ve already solved and add new ones as I finish them. There’s no set schedule.
-
-This repo records what I solved and how I worked through it. I write the guides so anyone can follow the reasoning, whether they’re new to coding, have years of experience, or are future me trying to remember how I did it.
+I share selected LeetCode solutions from past practice and add new ones as I complete them. Each guide explains how I arrived at the algorithm, why it works, and what the implementation trades off. The notes are written for anyone working through the problem or revisiting it later.
 
 ## How to use this repo
 
