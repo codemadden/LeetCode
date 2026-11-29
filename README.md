@@ -10,7 +10,7 @@ Each problem has its own numbered folder under [`problems/`](problems/).
 - **`README.md`** helps you reconstruct the approach. It explains the observation that makes the solution work, walks through an example, and calls out the trade-offs and easy-to-miss details. The **Why these solutions** section explains what each implementation teaches.
 - **`solutions/`** contains the selected submissions so you can trace the code and compare implementations.
 
-Start with [#1 Two Sum](problems/0001-two-sum/README.md). Use the [problem template](problems/_template/) when adding an entry.
+Start with [#1 Two Sum](problems/0001-two-sum/README.md). 
 
 ## License
 
