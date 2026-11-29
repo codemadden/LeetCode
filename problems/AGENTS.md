@@ -3,7 +3,7 @@ This repo documents selected LeetCode solutions and the reasoning behind them. W
 
 ## Problem folders
 
-Copy `templates/problem/` into a numbered folder such as `0001-two-sum/`. Fill in both documents, keep the guide headings in the given order, and remove the placeholder comments and `solutions/.gitkeep` once the code is added. Use Two Sum as the reference example. Apply future template changes to new entries unless asked to update an existing guide.
+Copy `problems/_template/` into a numbered folder under `problems/`, such as `problems/0001-two-sum/`. Fill in both documents, keep the guide headings in the given order, and remove the placeholder comments and `solutions/.gitkeep` once the code is added. Use Two Sum as the reference example. Apply future template changes to new entries unless asked to update an existing guide.
 
 - Put the problem statement, examples, constraints, follow-up, and source link in `PROBLEM.md`.
 - Put the selected submissions in `solutions/`. Preserve submitted code unless asked to revise it.
