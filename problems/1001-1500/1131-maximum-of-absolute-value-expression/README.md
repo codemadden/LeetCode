@@ -2,6 +2,10 @@
 
 [Read the problem statement](PROBLEM.md).
 
+<!-- Algorithms: Sign enumeration; Tracking extrema -->
+<!-- Data structures: Array -->
+<!-- Time complexity: O(n) -->
+
 ## Approach
 
 Checking all pairs repeats the same work. Can each index get a score on its own? For any difference `d`, the absolute value is the larger of `d` and `-d`. Apply that choice independently to each of the three differences.

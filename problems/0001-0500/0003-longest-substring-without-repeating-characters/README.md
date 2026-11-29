@@ -2,6 +2,10 @@
 
 [Read the problem statement](PROBLEM.md).
 
+<!-- Algorithms: Sliding window -->
+<!-- Data structures: Hash table -->
+<!-- Time complexity: O(n) expected -->
+
 ## Approach
 
 A substring is a contiguous run of characters. Suppose the current run has no duplicates and the next character repeats one already inside it. Where can the new run start? At the earliest, just after the previous copy.

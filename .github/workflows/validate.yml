@@ -1,0 +1,30 @@
+name: Validate solutions and index
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.x'
+          cache: false
+      - name: Select Rust stable
+        run: rustup default stable
+      - name: Run solution harnesses
+        run: python3 -B scripts/validate.py
+      - name: Check generated problem index
+        if: success() || failure()
+        run: python3 -B scripts/generate_index.py --check

@@ -2,6 +2,10 @@
 
 [Read the problem statement](PROBLEM.md).
 
+<!-- Algorithms: Center expansion; Two pointers -->
+<!-- Data structures: None beyond the inputs -->
+<!-- Time complexity: O(n²) worst case -->
+
 ## Approach
 
 What happens if you put matching characters on either side of a palindrome? You get a longer palindrome with the same center. Start at each character for odd lengths and each gap between adjacent characters for even lengths. Expand outward, counting a substring each time the endpoints match.

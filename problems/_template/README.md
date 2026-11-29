@@ -2,6 +2,10 @@
 
 [Read the problem statement](PROBLEM.md).
 
+<!-- Algorithms: <semicolon-separated implementation techniques> -->
+<!-- Data structures: <semicolon-separated structures, or None beyond the inputs> -->
+<!-- Time complexity: <semicolon-separated bounds with relevant assumptions> -->
+
 ## Approach
 
 <!-- Explain the observation that makes the algorithm work. Compare with a simpler baseline when that clarifies the choice. -->
