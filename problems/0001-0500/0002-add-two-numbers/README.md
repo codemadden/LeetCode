@@ -46,7 +46,7 @@ From the repository root with GCC available as `g++`:
   check_dir=$(mktemp -d) || exit 1
   trap 'rm -rf -- "$check_dir"' EXIT
   g++ -std=c++17 -Wall -Wextra -Werror \
-    problems/0002-add-two-numbers/validate.cpp -o "$check_dir/check" &&
+    problems/0001-0500/0002-add-two-numbers/validate.cpp -o "$check_dir/check" &&
     "$check_dir/check"
 )
 ```

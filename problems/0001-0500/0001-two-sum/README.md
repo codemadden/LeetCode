@@ -50,7 +50,7 @@ The efficiency discussion uses complexity and the allocations and lookups visibl
 From the repository root on Linux with Python 3 and a C compiler available as `cc`:
 
 ```sh
-python3 problems/0001-two-sum/validate.py
+python3 problems/0001-0500/0001-two-sum/validate.py
 ```
 
 [The check](validate.py) runs the submitted Python and C implementations on the three original examples plus three cases covering negative values, a C hash collision, and the input bounds. It checks returned indices and frees each C result. The C submission's internal allocations are still leaked as described above.

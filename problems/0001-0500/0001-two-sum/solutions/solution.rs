@@ -1,3 +1,6 @@
+// Difficulty: Easy
+// Topics: Array, Hash Table
+
 use std::collections::HashMap;
 
 impl Solution {

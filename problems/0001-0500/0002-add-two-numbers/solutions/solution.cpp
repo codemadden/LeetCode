@@ -1,3 +1,6 @@
+// Difficulty: Medium
+// Topics: Linked List, Math, Recursion
+
 /**
  * Definition for singly-linked list.
  * struct ListNode {

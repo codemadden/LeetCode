@@ -4,7 +4,7 @@ This repo collects selected LeetCode practice submissions and notes on the algor
 
 ## How to use this repo
 
-Each problem has its own numbered folder under [`problems/`](problems/).
+Browse [`problems/`](problems/) by problem number. Entries are grouped in ranges of 500, such as `0001-0500` and `0501-1000`. Range and problem numbers are zero-padded for sorting.
 
 - **`PROBLEM.md`** links to the source and documents the statement, examples, constraints, and follow-up where available. Start here if you want to try the problem yourself.
 - **`README.md`** helps you reconstruct the approach. It explains the observation that makes the solution work, walks through an example, and calls out the trade-offs and easy-to-miss details. The **Why these solutions** section explains what each implementation teaches.

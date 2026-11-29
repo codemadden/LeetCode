@@ -3,15 +3,16 @@ This repo documents selected LeetCode solutions and the reasoning behind them. W
 
 ## Start here
 
-- Read the [root README](../README.md), the [problem template](_template/README.md), and the [Two Sum guide](0001-two-sum/README.md). The template sets the format, and Two Sum shows what a completed entry looks like.
+- Read the [root README](../README.md), the [problem template](_template/README.md), and the [Two Sum guide](0001-0500/0001-two-sum/README.md). The template sets the format, and Two Sum shows what a completed entry looks like.
 - Check the working tree, current branch, and latest known `origin/main` before editing. Check for a newer merged layout when GitHub is reachable. Preserve unrelated changes.
 
 ## Problem folders
 
-Copy `problems/_template/` into a numbered folder under `problems/`, such as `problems/0001-two-sum/`. Fill in both documents, keep the guide headings in the given order, and remove the placeholder comments and `solutions/.gitkeep` once the code is added. Apply future template changes to new entries. Revisit existing guides when the owner asks or when correcting a concrete error.
+Group problems into inclusive ranges of 500 starting at 1. Zero-pad each range endpoint and problem number to at least four digits. Use the problem ID to pick its single range. Create the range folder when adding its first entry. Copy `problems/_template/` into that range using `<problem-number>-<slug>/`, such as `problems/0001-0500/0001-two-sum/`. Fill in both documents, keep the guide headings in the given order, and remove the placeholder comments and `solutions/.gitkeep` once the code is added. Apply future template changes to new entries. Revisit existing guides when the owner asks or when correcting a concrete error.
 
 - Put the problem statement, examples, constraints, follow-up, and source link in `PROBLEM.md`.
 - Use the owner's supplied submissions as the source of truth. Put the selected submissions in `solutions/` and preserve their executable code unless asked to revise it.
+- Start each solution file with two comment lines, `Difficulty: <level>` and `Topics: <comma-separated list>`, using the language's comment syntax. Use the LeetCode problem's difficulty and algorithm or data-structure topic tags. Use the same metadata for every implementation of that problem.
 - Every solution should include a few short, technically accurate comments where intent matters. Explain what state represents, why a guard or step exists, or how an edge case is handled. Preserve existing useful comments and skip narration of obvious syntax.
 - Use the folder's `README.md` as a reader's guide. Link to the problem and each included solution, explain how to arrive at the approach, and include a **Why these solutions** section that points out what readers can learn from each implementation.
 

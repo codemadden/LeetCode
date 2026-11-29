@@ -1,3 +1,6 @@
+// Difficulty: Easy
+// Topics: Array, Hash Table
+
 #include <vector>
 #include <unordered_map>
 using namespace std;
