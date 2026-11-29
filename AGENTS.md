@@ -1,5 +1,5 @@
 ## Repository purpose
-This repo records completed LeetCode practice and explains how each solution works. The owner shares selected past solves and new ones as they’re completed, without a fixed schedule. Write for readers at any skill level, including the owner revisiting a problem later.
+This repo documents selected LeetCode solutions and the reasoning behind them. Write for readers at any skill level, including the owner revisiting a problem later. Treat personal progress figures and account details as private context unless the owner explicitly asks to publish them.
 
 ## Problem folders
 
@@ -15,6 +15,7 @@ Write for someone solving the problem for the first time or returning after forg
 
 - Start with the question that leads to the key observation. When a baseline helps, explain what work it repeats and how the chosen approach avoids that work.
 - Define unfamiliar terms when they first matter. Trace a small example through the important decisions. Include an edge case when it shows why the order of operations, invariant, or data structure matters.
+- Explain why the approach returns a valid answer. Tie the explanation to what the code checks or maintains.
 - Give the time and space complexity with the assumptions that affect it. Mention a trade-off or pitfall when it helps readers apply the approach elsewhere.
 - In **Why these solutions**, link to each included submission and point to a concrete detail worth tracing, such as a lookup idiom, a different algorithm, or a responsibility that a library usually handles. Explain the shared reasoning once.
 - Before publishing, check that the walkthrough matches the submitted code and that links to the problem and solutions resolve.
