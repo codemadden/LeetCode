@@ -10,11 +10,14 @@ public:
 
         for (int right = 0; right < (int)s.size(); ++right) {
             char c = s[right];
+            // Ignore occurrences outside the window so left never moves back.
             if (lastSeen.count(c) && lastSeen[c] >= left) {
                 // Move left pointer after the previous occurrence
                 left = lastSeen[c] + 1;
             }
+            // Record the new index after using the previous one.
             lastSeen[c] = right;
+            // The repaired window is the longest valid substring ending here.
             maxLen = std::max(maxLen, right - left + 1);
         }
 

@@ -17,6 +17,7 @@ HashMap* createMap() {
     HashMap* map = (HashMap*)malloc(sizeof(HashMap));
     map->size = HASH_SIZE;
     map->table = (Entry*)malloc(sizeof(Entry) * map->size);
+    // An index is never negative, so -1 marks an unused slot.
     for (int i = 0; i < map->size; i++) {
         map->table[i].key = 0;
         map->table[i].value = -1;
@@ -26,6 +27,7 @@ HashMap* createMap() {
 
 // Hash function (handles negatives)
 int hash(int key, int size) {
+    // Widen before negating so INT_MIN is safe on LeetCode's platform.
     long long k = key;
     if (k < 0) k = -k;
     return (int)(k % size);
@@ -44,6 +46,7 @@ void put(HashMap* map, int key, int value) {
 // Get value for key, or -1 if not found
 int get(HashMap* map, int key) {
     int idx = hash(key, map->size);
+    // An empty slot ends the probe chain. A full cycle also means a miss.
     int start = idx;
     while (map->table[idx].value != -1) {
         if (map->table[idx].key == key) {
@@ -65,6 +68,7 @@ int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
 
     for (int i = 0; i < numsSize; i++) {
         int complement = target - nums[i];
+        // Search earlier indices before inserting this one.
         int j = get(map, complement);
         if (j != -1) {
             result[0] = j;
