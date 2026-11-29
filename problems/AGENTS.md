@@ -11,7 +11,8 @@ This repo documents selected LeetCode solutions and the reasoning behind them. W
 Copy `problems/_template/` into a numbered folder under `problems/`, such as `problems/0001-two-sum/`. Fill in both documents, keep the guide headings in the given order, and remove the placeholder comments and `solutions/.gitkeep` once the code is added. Apply future template changes to new entries. Revisit existing guides when the owner asks or when correcting a concrete error.
 
 - Put the problem statement, examples, constraints, follow-up, and source link in `PROBLEM.md`.
-- Use the owner's supplied submissions as the source of truth. Put the selected submissions in `solutions/` and preserve the code unless asked to revise it.
+- Use the owner's supplied submissions as the source of truth. Put the selected submissions in `solutions/` and preserve their executable code unless asked to revise it.
+- Every solution should include a few short, technically accurate comments where intent matters. Explain what state represents, why a guard or step exists, or how an edge case is handled. Preserve existing useful comments and skip narration of obvious syntax.
 - Use the folder's `README.md` as a reader's guide. Link to the problem and each included solution, explain how to arrive at the approach, and include a **Why these solutions** section that points out what readers can learn from each implementation.
 
 ## Writing a problem guide
