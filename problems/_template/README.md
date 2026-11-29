@@ -24,4 +24,4 @@
 
 ## Validation
 
-<!-- Report what was run and what passed. Distinguish platform acceptance from local verification. Document known issues that affect the results or how the code can be reused. -->
+<!-- Name the implementations and cases checked. Include a command when checks are reproducible. Attribute platform acceptance separately. Describe known limitations. Give the setup and workload for any benchmark claim. -->
